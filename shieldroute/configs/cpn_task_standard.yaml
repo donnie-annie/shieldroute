@@ -1,0 +1,45 @@
+task_types:
+  CMT: # Communication Intensive Task - Balanced
+    prob: 0.3
+    localreward_weights: [0.2, 1.8] 
+    globalreward_weights: [0.5, 2.5]
+    compute_workload: [1.0, 8.0]
+    data_size: [200.0, 450.0]        # Balanced: between 100 and 600
+    bandwidth_demand: [20.0, 60.0]
+    deadline: [10.0, 18.0]           # Tightened: between 15 and 8
+    min_compute: [1.0, 5.0]
+    tx_deadline_ratio_threshold: 0.38
+    tx_deadline_ratio_penalty: 0.47
+    delay_scales:
+      tx: 1.0
+      compute: 1.0
+  CIT: # Computation Intensive Task - Balanced
+    prob: 0.3
+    localreward_weights: [1.8, 0.2] 
+    globalreward_weights: [2.5, 0.5]
+    compute_workload: [300.0, 600.0]  # Balanced: between 150 and 800
+    data_size: [1.0, 10.0]
+    bandwidth_demand: [1.0, 5.0]
+    deadline: [10.0, 18.0]           # Tightened: between 15 and 8
+    min_compute: [80.0, 200.0]
+    success_deadline_ratio_threshold: 0.79
+    success_deadline_ratio_penalty: 0.45
+    tx_deadline_ratio_threshold: 0.14
+    tx_deadline_ratio_penalty: 0.25
+    delay_scales:
+      tx: 1.0
+      compute: 1.0
+  HT: # Hybrid Task - Balanced
+    prob: 0.4
+    localreward_weights: [1.0, 1.0] 
+    globalreward_weights: [1.5, 1.5]
+    compute_workload: [150.0, 250.0]   
+    data_size: [150.0, 250.0]        
+    bandwidth_demand: [10.0, 25.0] 
+    deadline: [20.0, 32.0]           # Scheme C: Relaxed deadline for HT tasks to overcome physical serialization bottleneck
+    min_compute: [15.0, 40.0]        
+    tx_deadline_ratio_threshold: 0.34
+    tx_deadline_ratio_penalty: 0.42
+    delay_scales:
+      tx: 1.0
+      compute: 1.0

@@ -1,0 +1,72 @@
+lr: 2e-5
+gamma: 0.99
+gae_lambda: 0.95
+clip_param: 0.1
+ppo_epoch: 3
+num_mini_batch: 4
+ppo_max_graph_nodes_per_minibatch: 12000
+value_loss_coef: 0.5
+entropy_coef: 0.006
+teacher_regularization_mode: safe_node
+teacher_loss_coef: 0.03
+max_grad_norm: 0.5
+buffer_size: 1024
+update_after_n_tasks: 256
+max_hops: 20
+
+# Fine-tune from behavior cloning; keep the improved action features but avoid
+# aggressive short-run LR decay that can erase the teacher warm-start.
+use_gat: true
+gat_layers: 2
+candidate_feature_mode: extended
+
+link_delay_scale: 0.05
+bandwidth_delay_scale: 1.0
+computation_delay_scale: 1.0
+task_duration_scale: 4.0
+use_gae: true
+task_feature_use_visited_mask: false
+num_env_steps: 200000
+ckpt_steps: 5000
+save_ckpt_subdirs: true
+use_linear_lr_decay: false
+min_lr_ratio: 0.5
+entropy_coef_final: 0.004
+entropy_anneal_steps: 200000
+reward_clip: 50.0
+
+reward_mode: global_local
+reward_local_weight: 1.0
+reward_global_weight: 2.0
+
+terminal_failure_penalty_default: 10.0
+terminal_failure_penalty_no_legal_action: 11.0
+terminal_failure_penalty_deadline_violation: 12.0
+terminal_failure_penalty_max_hops_exceeded: 14.0
+terminal_failure_penalty_reserve_failed: 11.5
+terminal_completion_ratio_weight: 0.8
+terminal_mlu_penalty_weight: 1.0
+
+enable_admission_control: true
+enable_dynamic_max_hops: true
+enable_throat_protection: true
+throat_reserve_ratio: 0.3
+throat_degree_threshold: 2
+local_throat_penalty_weight: 0.6
+enable_policy_risk_fallback: true
+enable_mask_prev_fallback: false
+policy_risk_fallback_start_prob: 0.8
+policy_risk_fallback_final_prob: 0.15
+policy_risk_fallback_anneal_steps: 80000
+enable_bandwidth_aware_routing: true
+enable_visited_aware_routing: true
+enable_adaptive_compute_allocation: true
+adaptive_compute_deadline_margin: 0.03
+adaptive_compute_max_factor: 4.0
+enable_policy_deadline_budget: true
+deadline_budget_margin: 0.0
+risk_fallback_hop_margin: 1
+enable_policy_actionable_admission: true
+admission_max_retries: 100
+enable_admission_wait: true
+admission_wait_max_cycles: 5

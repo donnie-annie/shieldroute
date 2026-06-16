@@ -1,0 +1,60 @@
+task_types:
+  CMT:
+    prob: 0.3
+    localreward_weights: [0.2, 1.8]
+    globalreward_weights: [0.5, 2.5]
+    compute_workload: [1.0, 8.0]
+    data_size: [200.0, 450.0]
+    bandwidth_demand: [20.0, 60.0]
+    deadline: [10.0, 18.0]
+    min_compute: [1.0, 5.0]
+    memory_demand: [2.0, 8.0]
+    gpu_demand: [0.0, 0.2]
+    service_chain_length: [2, 4]
+    chain_compute_multiplier: [0.8, 1.2]
+    chain_data_multiplier: [0.9, 1.3]
+    tx_deadline_ratio_threshold: 0.38
+    tx_deadline_ratio_penalty: 0.47
+    delay_scales:
+      tx: 1.0
+      compute: 1.0
+  CIT:
+    prob: 0.3
+    localreward_weights: [1.8, 0.2]
+    globalreward_weights: [2.5, 0.5]
+    compute_workload: [300.0, 600.0]
+    data_size: [1.0, 10.0]
+    bandwidth_demand: [1.0, 5.0]
+    deadline: [10.0, 18.0]
+    min_compute: [80.0, 200.0]
+    memory_demand: [60.0, 180.0]
+    gpu_demand: [0.5, 2.0]
+    service_chain_length: [1, 3]
+    chain_compute_multiplier: [1.0, 1.4]
+    chain_data_multiplier: [0.8, 1.1]
+    success_deadline_ratio_threshold: 0.79
+    success_deadline_ratio_penalty: 0.45
+    tx_deadline_ratio_threshold: 0.14
+    tx_deadline_ratio_penalty: 0.25
+    delay_scales:
+      tx: 1.0
+      compute: 1.0
+  HT:
+    prob: 0.4
+    localreward_weights: [1.0, 1.0]
+    globalreward_weights: [1.5, 1.5]
+    compute_workload: [150.0, 250.0]
+    data_size: [150.0, 250.0]
+    bandwidth_demand: [10.0, 25.0]
+    deadline: [20.0, 32.0]
+    min_compute: [15.0, 40.0]
+    memory_demand: [20.0, 80.0]
+    gpu_demand: [0.1, 0.8]
+    service_chain_length: [2, 4]
+    chain_compute_multiplier: [0.9, 1.3]
+    chain_data_multiplier: [0.9, 1.2]
+    tx_deadline_ratio_threshold: 0.34
+    tx_deadline_ratio_penalty: 0.42
+    delay_scales:
+      tx: 1.0
+      compute: 1.0

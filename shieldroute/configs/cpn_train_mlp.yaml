@@ -1,0 +1,37 @@
+lr: 5e-5
+gamma: 0.99
+gae_lambda: 0.95
+clip_param: 0.2
+ppo_epoch: 4
+num_mini_batch: 4
+value_loss_coef: 0.5
+entropy_coef: 0.03
+max_grad_norm: 0.5
+buffer_size: 1024
+update_after_n_tasks: 128
+max_hops: 20
+gat_layers: 2
+candidate_feature_mode: basic
+link_delay_scale: 0.05
+bandwidth_delay_scale: 1.0
+computation_delay_scale: 1.0
+task_duration_scale: 4.0
+use_gae: true
+task_feature_use_visited_mask: false
+num_env_steps: 100000
+ckpt_steps: 5000
+save_ckpt_subdirs: true
+use_linear_lr_decay: true
+min_lr_ratio: 0.15
+entropy_coef_final: 0.005
+entropy_anneal_steps: 100000
+reward_clip: 50.0
+reward_mode: global_local
+reward_local_weight: 1.0
+reward_global_weight: 3.0
+
+# Baseline Settings
+use_gat: false
+enable_admission_control: true
+enable_dynamic_max_hops: true
+enable_throat_protection: true

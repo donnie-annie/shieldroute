@@ -1,0 +1,45 @@
+task_types:
+  CMT: # Communication Intensive Task - STRESS
+    prob: 0.3
+    localreward_weights: [0.2, 1.8] 
+    globalreward_weights: [0.5, 2.5]
+    compute_workload: [1.0, 10.0]
+    data_size: [500.0, 1000.0]       # High data size
+    bandwidth_demand: [80.0, 250.0]  # Standard was [20, 60] - Massive Stress
+    deadline: [8.0, 14.0]            # Tighter deadline
+    min_compute: [1.0, 10.0]
+    tx_deadline_ratio_threshold: 0.38
+    tx_deadline_ratio_penalty: 0.47
+    delay_scales:
+      tx: 1.0
+      compute: 1.0
+  CIT: # Computation Intensive Task - STRESS
+    prob: 0.3
+    localreward_weights: [1.8, 0.2] 
+    globalreward_weights: [2.5, 0.5]
+    compute_workload: [400.0, 800.0] 
+    data_size: [1.0, 20.0]
+    bandwidth_demand: [1.0, 10.0]
+    deadline: [8.0, 14.0]            # Tighter deadline
+    min_compute: [150.0, 300.0]      # High GPU demand
+    success_deadline_ratio_threshold: 0.79
+    success_deadline_ratio_penalty: 0.45
+    tx_deadline_ratio_threshold: 0.14
+    tx_deadline_ratio_penalty: 0.25
+    delay_scales:
+      tx: 1.0
+      compute: 1.0
+  HT: # Hybrid Task - STRESS
+    prob: 0.4
+    localreward_weights: [1.0, 1.0] 
+    globalreward_weights: [1.5, 1.5]
+    compute_workload: [200.0, 400.0]   
+    data_size: [300.0, 600.0]        
+    bandwidth_demand: [40.0, 100.0]  # Standard was [10, 25]
+    deadline: [15.0, 25.0]           # Tighter deadline
+    min_compute: [30.0, 80.0]        
+    tx_deadline_ratio_threshold: 0.34
+    tx_deadline_ratio_penalty: 0.42
+    delay_scales:
+      tx: 1.0
+      compute: 1.0

@@ -1,0 +1,53 @@
+trace_workload:
+  enabled: true
+  path: shieldroute/data/trace_driven/abilene_azure_ba1000_expanded_trace.csv
+  repeat: true
+  use_arrival_time: true
+  start_offset_by_seed: true
+  time_scale: 1.0
+
+task_types:
+  CMT:
+    prob: 0.3
+    localreward_weights: [0.2, 1.8]
+    globalreward_weights: [0.5, 2.5]
+    compute_workload: [1.0, 80.0]
+    data_size: [20.0, 700.0]
+    bandwidth_demand: [2.0, 120.0]
+    deadline: [6.0, 36.0]
+    min_compute: [1.0, 15.0]
+    tx_deadline_ratio_threshold: 0.38
+    tx_deadline_ratio_penalty: 0.47
+    delay_scales:
+      tx: 1.0
+      compute: 1.0
+  CIT:
+    prob: 0.3
+    localreward_weights: [1.8, 0.2]
+    globalreward_weights: [2.5, 0.5]
+    compute_workload: [50.0, 1200.0]
+    data_size: [1.0, 150.0]
+    bandwidth_demand: [1.0, 40.0]
+    deadline: [8.0, 90.0]
+    min_compute: [10.0, 260.0]
+    success_deadline_ratio_threshold: 0.79
+    success_deadline_ratio_penalty: 0.45
+    tx_deadline_ratio_threshold: 0.14
+    tx_deadline_ratio_penalty: 0.25
+    delay_scales:
+      tx: 1.0
+      compute: 1.0
+  HT:
+    prob: 0.4
+    localreward_weights: [1.0, 1.0]
+    globalreward_weights: [1.5, 1.5]
+    compute_workload: [50.0, 900.0]
+    data_size: [20.0, 700.0]
+    bandwidth_demand: [2.0, 90.0]
+    deadline: [12.0, 120.0]
+    min_compute: [5.0, 80.0]
+    tx_deadline_ratio_threshold: 0.34
+    tx_deadline_ratio_penalty: 0.42
+    delay_scales:
+      tx: 1.0
+      compute: 1.0

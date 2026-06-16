@@ -1,0 +1,348 @@
+{
+  "version": "2026-06-06",
+  "purpose": "Paper-aligned topology and baseline scope for canonical evaluation.",
+  "canonical_eval_suites": {
+    "paper_core": {
+      "role": "Main paper routing/shield comparison.",
+      "topologies": [
+        "Abi",
+        "GEA",
+        "DialtelecomCz",
+        "Waxman_CloudEdge_300",
+        "Labyrinth_CloudEdge_500",
+        "BA_CloudEdge_1000"
+      ],
+      "methods": [
+        "ksp",
+        "wp_node",
+        "lag",
+        "gemorl_offloading",
+        "car_drl"
+      ],
+      "num_tasks": 1000,
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "task_configs": ["shieldroute/configs/cpn_task_standard.yaml"]
+    },
+    "paper_scale": {
+      "role": "Generated-topology scalability and unseen-size validation.",
+      "topologies": [
+        "Waxman_CloudEdge_300",
+        "Labyrinth_CloudEdge_500",
+        "BA_CloudEdge_1000"
+      ],
+      "methods": [
+        "ksp",
+        "wp_node",
+        "lag",
+        "gemorl_offloading",
+        "car_drl"
+      ],
+      "num_tasks": 1000,
+      "seeds": [1, 2, 3, 4, 5],
+      "task_configs": ["shieldroute/configs/cpn_task_standard.yaml"]
+    },
+    "paper_hard_waxman": {
+      "role": "Waxman boundary setting for temporal resource-release pressure and queue/admission analysis.",
+      "topologies": ["Waxman_CloudEdge_300"],
+      "methods": [
+        "ksp",
+        "wp_node",
+        "lag",
+        "gemorl_offloading",
+        "car_drl"
+      ],
+      "num_tasks": 500,
+      "seeds": [1, 2, 3, 4, 5],
+      "task_configs": [
+        "shieldroute/configs/cpn_task_trace_geant_alibaba_waxman300_expanded.yaml"
+      ]
+    },
+    "paper_hard_ba": {
+      "role": "BA admission-on boundary setting for temporal resource-release pressure.",
+      "topologies": ["BA_CloudEdge_1000"],
+      "methods": [
+        "ksp",
+        "wp_node",
+        "lag",
+        "gemorl_offloading",
+        "car_drl"
+      ],
+      "num_tasks": 500,
+      "seeds": [1, 2, 3, 4, 5],
+      "task_configs": [
+        "shieldroute/configs/cpn_task_trace_abilene_azure_ba1000_pressure.yaml"
+      ],
+      "train_config_overrides": [
+        "compute_capacity_scale=0.4",
+        "link_capacity_scale=0.4"
+      ]
+    },
+    "paper_hard_ba_no_admission": {
+      "role": "BA admission-off counterfactual for temporal resource-release pressure.",
+      "topologies": ["BA_CloudEdge_1000"],
+      "methods": [
+        "ksp",
+        "wp_node",
+        "lag",
+        "gemorl_offloading",
+        "car_drl"
+      ],
+      "num_tasks": 500,
+      "seeds": [1, 2, 3, 4, 5],
+      "task_configs": [
+        "shieldroute/configs/cpn_task_trace_abilene_azure_ba1000_pressure.yaml"
+      ],
+      "train_config_overrides": [
+        "compute_capacity_scale=0.4",
+        "link_capacity_scale=0.4",
+        "enable_admission_control=false",
+        "enable_policy_actionable_admission=false"
+      ]
+    }
+  },
+  "learned_pressure_studies": {
+    "paper_hard_ba_learned_shield": {
+      "role": "BA pressure mechanism study for unshielded learned policy and ShieldRoute.",
+      "topologies": ["BA_CloudEdge_1000"],
+      "task_configs": [
+        "shieldroute/configs/cpn_task_trace_abilene_azure_ba1000_pressure.yaml"
+      ],
+      "train_config": "shieldroute/configs/cpn_train_bc_finetune_reward_v2_no_wait.yaml",
+      "train_config_overrides": [
+        "compute_capacity_scale=0.4",
+        "link_capacity_scale=0.4"
+      ],
+      "num_tasks": 200,
+      "seeds": [1, 2, 3, 4, 5],
+      "policy": {
+        "id": "dagger30k_pure",
+        "path": "shieldroute/model/effect_pilot_dagger_weighted_mistake_30k_no_wait/macro_policy.pth",
+        "use_gat": true,
+        "gat_layers": 2
+      },
+      "risk_shield": {
+        "id": "dagger30k_pure_risk_shield",
+        "path": "shieldroute/model/risk_shield_policy_nearmiss_mixed_policy_context/risk_shield.pt",
+        "threshold": 0.5,
+        "fallback_mode": "risk_viability"
+      },
+      "primary_outputs": [
+        "shieldroute/analysis/effect_validation/paper_hard_ba_pressure_policy_no_wait_200x5.csv",
+        "shieldroute/analysis/effect_validation/paper_hard_ba_pressure_risk_shield_thr050_200x5.csv",
+        "shieldroute/analysis/effect_validation/paper_hard_ba_pressure_risk_audit_200x5.csv",
+        "shieldroute/analysis/effect_validation/paper_hard_ba_pressure_selected_risk_scores_200x5.csv",
+        "shieldroute/analysis/effect_validation/paper_hard_ba_pressure_nearmiss_cases_200x5.json",
+        "shieldroute/analysis/effect_validation/paper_hard_ba_pressure_shield_mechanism_200x5.pdf",
+        "shieldroute/analysis/effect_validation/paper_hard_ba_pressure_shield_mechanism_200x5.png",
+        "shieldroute/analysis/effect_validation/paper_hard_ba_learned_shield_snapshot_2026-06-06.md"
+      ]
+    }
+  },
+  "topology_scope": {
+    "main_paper_matrix": [
+      {
+        "name": "Abi",
+        "paper_name": "Abilene",
+        "nodes": 11,
+        "undirected_edges": 14,
+        "paper_directed_links": 28,
+        "status": "main",
+        "reason": "Small-scale backbone topology; already matches the manuscript scale."
+      },
+      {
+        "name": "GEA",
+        "paper_name": "GEANT",
+        "nodes": 23,
+        "undirected_edges": 37,
+        "paper_directed_links": 74,
+        "status": "main",
+        "reason": "Original project GEANT/GEA fixture; kept unchanged as requested."
+      },
+      {
+        "name": "DialtelecomCz",
+        "paper_name": "DialtelecomCz",
+        "nodes": 106,
+        "undirected_edges": 119,
+        "paper_directed_links": 238,
+        "status": "main",
+        "reason": "Original project ISP fixture; real/non-generated topology kept unchanged."
+      },
+      {
+        "name": "Waxman_CloudEdge_300",
+        "paper_name": "Waxman-CloudEdge",
+        "nodes": 300,
+        "undirected_edges": 570,
+        "paper_directed_links": 1140,
+        "status": "main",
+        "reason": "Random-geometric cloud-edge topology aligned to the manuscript scale."
+      },
+      {
+        "name": "Labyrinth_CloudEdge_500",
+        "paper_name": "Labyrinth-CloudEdge",
+        "nodes": 500,
+        "undirected_edges": 544,
+        "paper_directed_links": 1088,
+        "status": "main",
+        "reason": "Constrained-mesh cloud-edge topology; directed link count differs from the target by one due to undirected storage."
+      },
+      {
+        "name": "BA_CloudEdge_1000",
+        "paper_name": "BA-CloudEdge",
+        "nodes": 1000,
+        "undirected_edges": 1185,
+        "paper_directed_links": 2370,
+        "status": "main",
+        "reason": "Scale-free cloud-edge topology; directed link count differs from the target by one due to undirected storage."
+      }
+    ],
+    "historical_or_diagnostic": [
+      {
+        "name": "Waxman_MEC_300",
+        "nodes": 300,
+        "status": "historical",
+        "reason": "Legacy dense Waxman fixture; paper suite uses Waxman_CloudEdge_300."
+      },
+      {
+        "name": "Labyrinth_MEC_200",
+        "nodes": 225,
+        "status": "historical",
+        "reason": "Legacy constrained topology; paper suite uses Labyrinth_CloudEdge_500."
+      },
+      {
+        "name": "BA_MEC_300",
+        "nodes": 300,
+        "status": "historical",
+        "reason": "Legacy scale-free fixture; paper suite uses BA_CloudEdge_1000."
+      },
+      {
+        "name": "Waxman_MEC_1000",
+        "nodes": 1000,
+        "status": "historical",
+        "reason": "Legacy dense Waxman 1000 fixture; retained for runtime-history traceability."
+      },
+      {
+        "name": "BA_MEC_1000",
+        "nodes": 1000,
+        "status": "historical",
+        "reason": "Legacy denser BA 1000 fixture; paper suite uses BA_CloudEdge_1000."
+      },
+      {
+        "name": "Waxman_MEC_150",
+        "nodes": 150,
+        "status": "historical",
+        "reason": "Below the paper's generated-topology range; keep only for old result traceability."
+      },
+      {
+        "name": "Waxman_Sparsified_150",
+        "nodes": 150,
+        "status": "historical",
+        "reason": "Below the paper's generated-topology range; diagnostic only."
+      },
+      {
+        "name": "Bottleneck_Trap_20",
+        "nodes": 20,
+        "status": "diagnostic",
+        "reason": "Trap/debug topology; not part of paper-scale comparison."
+      },
+      {
+        "name": "Moderate_Trap_75",
+        "nodes": 75,
+        "status": "diagnostic",
+        "reason": "Trap/debug topology; not part of paper-scale comparison."
+      }
+    ]
+  },
+  "baseline_scope": {
+    "implementation_notes": {
+      "ksp_num_paths": 5,
+      "ksp_candidate_target_limit": 32,
+      "candidate_target_rule": "For large generated topologies, eligible compute destinations are ranked by static delay from the current node before KSP feasible-path scoring is applied. Set ksp_candidate_target_limit=0 to disable this pruning for exact all-target enumeration."
+    },
+    "main_heuristic_baselines": [
+      {
+        "id": "ksp",
+        "paper_name": "KSP",
+        "description": "K-shortest-path feasible routing baseline with K=5. It enumerates delay-ordered paths to eligible compute nodes and selects the lowest-delay path satisfying bandwidth, compute, latency, and hop constraints."
+      },
+      {
+        "id": "wp_node",
+        "paper_name": "WP",
+        "description": "Widest-path greedy baseline that prioritizes residual bottleneck bandwidth."
+      },
+      {
+        "id": "lag",
+        "paper_name": "LAG",
+        "description": "Load-aware greedy cloud-edge heuristic. It prefers compute destinations with larger residual compute headroom and then uses the KSP feasible-path procedure."
+      },
+      {
+        "id": "gemorl_offloading",
+        "paper_name": "GEMORL Offloading",
+        "description": "Adapted GEMORL-style multi-objective offloading proxy. It scores compute destinations using latency, compute-load, bandwidth-pressure, and hop-cost terms, then routes using KSP feasible paths."
+      },
+      {
+        "id": "car_drl",
+        "paper_name": "CaR-DRL",
+        "description": "CaRCS-inspired computing-aware routing proxy. It jointly scores feasible paths using latency, compute utilization, link utilization, hop budget, and resource-release backlog."
+      }
+    ],
+    "learned_methods": [
+      {
+        "id": "dagger30k_pure",
+        "paper_name": "FCGP-DAgger",
+        "description": "Main unshielded learned routing policy; passed as --policy to canonical_eval.py."
+      },
+      {
+        "id": "dagger30k_pure_risk_shield",
+        "paper_name": "ShieldRoute",
+        "description": "Main learned policy with policy-near-miss risk shield; evaluated by risk-shield tooling or policy wrapper."
+      }
+    ],
+    "appendix_or_diagnostic": [
+      {
+        "id": "sp_node",
+        "paper_name": "SP",
+        "description": "Shortest feasible path sanity baseline."
+      },
+      {
+        "id": "safe_node",
+        "paper_name": "Safe Greedy",
+        "description": "Candidate-level feasibility and remaining-hop diagnostic baseline."
+      },
+      {
+        "id": "balanced",
+        "paper_name": "Balanced KSP",
+        "description": "Legacy engineering name; conceptually replaced by LAG/GEMORL-style paper baselines."
+      },
+      {
+        "id": "horizon",
+        "paper_name": "Horizon KSP",
+        "description": "Legacy engineering name; conceptually replaced by the CaR-DRL proxy."
+      },
+      {
+        "id": "random_node",
+        "paper_name": "Random",
+        "description": "Sanity baseline only; not a main comparator."
+      },
+      {
+        "id": "milp_oracle",
+        "paper_name": "MILP Oracle",
+        "description": "Small-topology oracle-gap pilot only; not scalable to the 200-1000 node matrix."
+      },
+      {
+        "id": "ppo",
+        "paper_name": "PPO",
+        "description": "Negative or neutral learning baseline when checkpointed evidence is available."
+      },
+      {
+        "id": "graph_transformer",
+        "paper_name": "Graph Transformer",
+        "description": "Negative or neutral architecture pilot when checkpointed evidence is available."
+      }
+    ]
+  },
+  "policy": {
+    "generated_topology_range": "Use the paper-aligned generated cloud-edge topologies at 300, 500, and 1000 nodes for paper-scale claims.",
+    "main_table_rule": "Keep original real/backbone/ISP fixtures unchanged. Do not mix legacy generated Waxman/Labyrinth/BA fixtures, 150-node Waxman, or trap topologies into the new main paper topology matrix.",
+    "baseline_rule": "Main tables should compare against KSP, WP, LAG, GEMORL Offloading, and CaR-DRL. SP, Safe Greedy, Random, and MILP oracle are appendix or diagnostic rows."
+  }
+}

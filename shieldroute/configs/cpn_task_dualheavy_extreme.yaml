@@ -1,0 +1,31 @@
+task_types:
+  CMT:
+    prob: 0.48
+    reward_weights: [0.9, 0.1]
+    compute_workload: [0.20, 0.40]
+    data_size: [2.50, 4.00]
+    deadline: [1.2, 1.6]
+    min_compute: [5.0, 10.0]
+    delay_scales:
+      tx: 1.0
+      compute: 1.0
+  CIT:
+    prob: 0.48
+    reward_weights: [0.1, 0.9]
+    compute_workload: [3.00, 5.00]
+    data_size: [0.08, 0.15]
+    deadline: [0.8, 1.1]
+    min_compute: [20.0, 30.0]
+    delay_scales:
+      tx: 1.0
+      compute: 1.0
+  HT:
+    prob: 0.04
+    reward_weights: [0.5, 0.5]
+    compute_workload: [0.40, 0.70]
+    data_size: [0.20, 0.40]
+    deadline: [0.9, 1.1]
+    min_compute: [3.0, 6.0]
+    delay_scales:
+      tx: 1.0
+      compute: 1.0

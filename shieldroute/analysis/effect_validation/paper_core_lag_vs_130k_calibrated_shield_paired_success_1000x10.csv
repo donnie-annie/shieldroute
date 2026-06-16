@@ -1,0 +1,7 @@
+topology,metric,paired_runs,base_mean,shield_mean,delta_mean,delta_ci95_low,delta_ci95_high,bootstrap_p_two_sided,bootstrap_p_positive,positive_seed_pairs,negative_seed_pairs,zero_seed_pairs,effect_label,base_fail_reasons,shield_fail_reasons
+Abi,success_rate,10,0.999,0.9208000000000001,-0.07819999999999998,-0.08779999999999996,-0.0693,0.0,0.0,0,10,0,negative_ci,"{""deadline_violation"": 1, ""no_legal_action"": 9}","{""deadline_violation"": 30, ""no_legal_action"": 762}"
+BA_CloudEdge_1000,success_rate,10,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0,0,10,inconclusive,{},{}
+DialtelecomCz,success_rate,10,0.9992000000000001,0.9997999999999999,0.0006000000000000005,0.0,0.0013000000000000012,0.0948,0.9526,4,1,5,inconclusive,"{""deadline_violation"": 1, ""max_hops_exceeded"": 1, ""no_legal_action"": 6}","{""deadline_violation"": 1, ""max_hops_exceeded"": 1}"
+GEA,success_rate,10,0.9938,0.9904,-0.003400000000000003,-0.008300000000000007,0.0009000000000000008,0.1256,0.0628,3,6,1,inconclusive,"{""deadline_violation"": 1, ""no_legal_action"": 61}","{""deadline_violation"": 33, ""no_legal_action"": 63}"
+Labyrinth_CloudEdge_500,success_rate,10,0.9999,0.9909000000000001,-0.009000000000000008,-0.01090000000000001,-0.007200000000000007,0.0,0.0,0,10,0,negative_ci,"{""max_hops_exceeded"": 1}","{""max_hops_exceeded"": 91}"
+Waxman_CloudEdge_300,success_rate,10,1.0,0.9997,-0.00030000000000000024,-0.0007000000000000006,0.0,0.0,0.0,0,2,8,inconclusive,{},"{""deadline_violation"": 3}"

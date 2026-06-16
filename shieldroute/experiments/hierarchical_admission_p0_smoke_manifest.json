@@ -1,0 +1,732 @@
+{
+  "acceptance_gate": [
+    "same offered-arrival trace",
+    "offered success reported",
+    "compare against FIFO/EDF/slack/wait-budget baselines",
+    "learned admission must improve at least one cost metric without losing success"
+  ],
+  "experiments": [
+    {
+      "available": true,
+      "claim_role": "Routing-only lower bound under identical offered traces.",
+      "command": "python3 shieldroute/canonical_eval.py --suite custom --topos Abi --task-configs shieldroute/configs/cpn_task_service_chain_multi_resource.yaml --train-config shieldroute/configs/cpn_train_bc_finetune_reward_v2_no_wait.yaml --methods sp_node wp_node safe_node ksp balanced horizon --num-tasks 20 --seeds 1 --output shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_a_no_wait_baselines_and_qnn.json --summary-csv shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_a_no_wait_baselines_and_qnn.csv --train-config-override enable_admission_wait=false --train-config-override admission_wait_max_cycles=0 --train-config-override enable_queue_aware_admission=false --policy name=dagger30k_pure,path=shieldroute/model/effect_pilot_dagger_weighted_mistake_30k_no_wait/macro_policy.pth,use_gat=true,gat_layers=2",
+      "experiment_id": "a_no_wait_baselines_and_qnn",
+      "generated_input_dependencies": [],
+      "inputs": [
+        "shieldroute/configs/cpn_train_bc_finetune_reward_v2_no_wait.yaml",
+        "shieldroute/configs/cpn_task_service_chain_multi_resource.yaml",
+        "shieldroute/model/effect_pilot_dagger_weighted_mistake_30k_no_wait/macro_policy.pth"
+      ],
+      "methods": [
+        "sp_node",
+        "wp_node",
+        "safe_node",
+        "ksp",
+        "balanced",
+        "horizon",
+        "policy"
+      ],
+      "missing_inputs": [],
+      "notes": "Use this to isolate routing policy behavior from temporal admission control.",
+      "outputs": [
+        "shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_a_no_wait_baselines_and_qnn.json",
+        "shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_a_no_wait_baselines_and_qnn.csv"
+      ],
+      "paper_metrics": [
+        "offered_success_rate",
+        "accepted_success_rate",
+        "success_throughput",
+        "completion_time",
+        "wait_fraction",
+        "drop_fraction",
+        "deadline_expired_fraction",
+        "route_deadline_fail_fraction",
+        "unsafe_accept_ratio",
+        "shield_override_ratio",
+        "runtime_per_task"
+      ],
+      "stage": "A-routing-only",
+      "task_configs": [
+        "shieldroute/configs/cpn_task_service_chain_multi_resource.yaml"
+      ],
+      "topologies": [
+        "Abi"
+      ]
+    },
+    {
+      "available": true,
+      "claim_role": "Rule-based FIFO queue baseline with learned routing under the same trace.",
+      "command": "python3 shieldroute/canonical_eval.py --suite custom --topos Abi --task-configs shieldroute/configs/cpn_task_service_chain_multi_resource.yaml --train-config shieldroute/configs/cpn_train_queue_aware_admission.yaml --methods sp_node wp_node safe_node ksp balanced horizon --num-tasks 20 --seeds 1 --output shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_b_queue_fifo_baselines_and_qnn.json --summary-csv shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_b_queue_fifo_baselines_and_qnn.csv --train-config-override enable_admission_wait=true --train-config-override enable_queue_aware_admission=true --train-config-override enable_queue_deadline_aging=true --train-config-override queue_admission_max_size=32 --train-config-override queue_admission_policy=fifo --train-config-override admission_wait_max_cycles=5 --policy name=dagger30k_pure,path=shieldroute/model/effect_pilot_dagger_weighted_mistake_30k_no_wait/macro_policy.pth,use_gat=true,gat_layers=2",
+      "experiment_id": "b_queue_fifo_baselines_and_qnn",
+      "generated_input_dependencies": [],
+      "inputs": [
+        "shieldroute/configs/cpn_train_queue_aware_admission.yaml",
+        "shieldroute/configs/cpn_task_service_chain_multi_resource.yaml",
+        "shieldroute/model/effect_pilot_dagger_weighted_mistake_30k_no_wait/macro_policy.pth"
+      ],
+      "methods": [
+        "sp_node",
+        "wp_node",
+        "safe_node",
+        "ksp",
+        "balanced",
+        "horizon",
+        "policy"
+      ],
+      "missing_inputs": [],
+      "notes": "Treat as a strong systems baseline, not the main learning novelty.",
+      "outputs": [
+        "shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_b_queue_fifo_baselines_and_qnn.json",
+        "shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_b_queue_fifo_baselines_and_qnn.csv"
+      ],
+      "paper_metrics": [
+        "offered_success_rate",
+        "accepted_success_rate",
+        "success_throughput",
+        "completion_time",
+        "wait_fraction",
+        "drop_fraction",
+        "deadline_expired_fraction",
+        "route_deadline_fail_fraction",
+        "unsafe_accept_ratio",
+        "shield_override_ratio",
+        "runtime_per_task"
+      ],
+      "stage": "B-rule-queue-baselines",
+      "task_configs": [
+        "shieldroute/configs/cpn_task_service_chain_multi_resource.yaml"
+      ],
+      "topologies": [
+        "Abi"
+      ]
+    },
+    {
+      "available": true,
+      "claim_role": "Rule-based EDF queue baseline with learned routing under the same trace.",
+      "command": "python3 shieldroute/canonical_eval.py --suite custom --topos Abi --task-configs shieldroute/configs/cpn_task_service_chain_multi_resource.yaml --train-config shieldroute/configs/cpn_train_queue_aware_admission.yaml --methods sp_node wp_node safe_node ksp balanced horizon --num-tasks 20 --seeds 1 --output shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_b_queue_edf_baselines_and_qnn.json --summary-csv shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_b_queue_edf_baselines_and_qnn.csv --train-config-override enable_admission_wait=true --train-config-override enable_queue_aware_admission=true --train-config-override enable_queue_deadline_aging=true --train-config-override queue_admission_max_size=32 --train-config-override queue_admission_policy=edf --train-config-override admission_wait_max_cycles=5 --policy name=dagger30k_pure,path=shieldroute/model/effect_pilot_dagger_weighted_mistake_30k_no_wait/macro_policy.pth,use_gat=true,gat_layers=2",
+      "experiment_id": "b_queue_edf_baselines_and_qnn",
+      "generated_input_dependencies": [],
+      "inputs": [
+        "shieldroute/configs/cpn_train_queue_aware_admission.yaml",
+        "shieldroute/configs/cpn_task_service_chain_multi_resource.yaml",
+        "shieldroute/model/effect_pilot_dagger_weighted_mistake_30k_no_wait/macro_policy.pth"
+      ],
+      "methods": [
+        "sp_node",
+        "wp_node",
+        "safe_node",
+        "ksp",
+        "balanced",
+        "horizon",
+        "policy"
+      ],
+      "missing_inputs": [],
+      "notes": "Treat as a strong systems baseline, not the main learning novelty.",
+      "outputs": [
+        "shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_b_queue_edf_baselines_and_qnn.json",
+        "shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_b_queue_edf_baselines_and_qnn.csv"
+      ],
+      "paper_metrics": [
+        "offered_success_rate",
+        "accepted_success_rate",
+        "success_throughput",
+        "completion_time",
+        "wait_fraction",
+        "drop_fraction",
+        "deadline_expired_fraction",
+        "route_deadline_fail_fraction",
+        "unsafe_accept_ratio",
+        "shield_override_ratio",
+        "runtime_per_task"
+      ],
+      "stage": "B-rule-queue-baselines",
+      "task_configs": [
+        "shieldroute/configs/cpn_task_service_chain_multi_resource.yaml"
+      ],
+      "topologies": [
+        "Abi"
+      ]
+    },
+    {
+      "available": true,
+      "claim_role": "Rule-based SLACK queue baseline with learned routing under the same trace.",
+      "command": "python3 shieldroute/canonical_eval.py --suite custom --topos Abi --task-configs shieldroute/configs/cpn_task_service_chain_multi_resource.yaml --train-config shieldroute/configs/cpn_train_queue_aware_admission.yaml --methods sp_node wp_node safe_node ksp balanced horizon --num-tasks 20 --seeds 1 --output shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_b_queue_slack_baselines_and_qnn.json --summary-csv shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_b_queue_slack_baselines_and_qnn.csv --train-config-override enable_admission_wait=true --train-config-override enable_queue_aware_admission=true --train-config-override enable_queue_deadline_aging=true --train-config-override queue_admission_max_size=32 --train-config-override queue_admission_policy=slack --train-config-override admission_wait_max_cycles=5 --policy name=dagger30k_pure,path=shieldroute/model/effect_pilot_dagger_weighted_mistake_30k_no_wait/macro_policy.pth,use_gat=true,gat_layers=2",
+      "experiment_id": "b_queue_slack_baselines_and_qnn",
+      "generated_input_dependencies": [],
+      "inputs": [
+        "shieldroute/configs/cpn_train_queue_aware_admission.yaml",
+        "shieldroute/configs/cpn_task_service_chain_multi_resource.yaml",
+        "shieldroute/model/effect_pilot_dagger_weighted_mistake_30k_no_wait/macro_policy.pth"
+      ],
+      "methods": [
+        "sp_node",
+        "wp_node",
+        "safe_node",
+        "ksp",
+        "balanced",
+        "horizon",
+        "policy"
+      ],
+      "missing_inputs": [],
+      "notes": "Treat as a strong systems baseline, not the main learning novelty.",
+      "outputs": [
+        "shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_b_queue_slack_baselines_and_qnn.json",
+        "shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_b_queue_slack_baselines_and_qnn.csv"
+      ],
+      "paper_metrics": [
+        "offered_success_rate",
+        "accepted_success_rate",
+        "success_throughput",
+        "completion_time",
+        "wait_fraction",
+        "drop_fraction",
+        "deadline_expired_fraction",
+        "route_deadline_fail_fraction",
+        "unsafe_accept_ratio",
+        "shield_override_ratio",
+        "runtime_per_task"
+      ],
+      "stage": "B-rule-queue-baselines",
+      "task_configs": [
+        "shieldroute/configs/cpn_task_service_chain_multi_resource.yaml"
+      ],
+      "topologies": [
+        "Abi"
+      ]
+    },
+    {
+      "available": true,
+      "claim_role": "EDF queue wait-budget ablation at max wait cycles = 1.",
+      "command": "python3 shieldroute/canonical_eval.py --suite custom --topos Abi --task-configs shieldroute/configs/cpn_task_service_chain_multi_resource.yaml --train-config shieldroute/configs/cpn_train_queue_aware_admission.yaml --methods sp_node safe_node ksp --num-tasks 20 --seeds 1 --output shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_c_edf_wait1_budget.json --summary-csv shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_c_edf_wait1_budget.csv --train-config-override enable_admission_wait=true --train-config-override enable_queue_aware_admission=true --train-config-override enable_queue_deadline_aging=true --train-config-override queue_admission_max_size=32 --train-config-override queue_admission_policy=edf --train-config-override admission_wait_max_cycles=1",
+      "experiment_id": "c_edf_wait1_budget",
+      "generated_input_dependencies": [],
+      "inputs": [
+        "shieldroute/configs/cpn_train_queue_aware_admission.yaml",
+        "shieldroute/configs/cpn_task_service_chain_multi_resource.yaml"
+      ],
+      "methods": [
+        "sp_node",
+        "safe_node",
+        "ksp"
+      ],
+      "missing_inputs": [],
+      "notes": "This traces the success/wait/deadline-fail frontier before learned admission is claimed.",
+      "outputs": [
+        "shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_c_edf_wait1_budget.json",
+        "shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_c_edf_wait1_budget.csv"
+      ],
+      "paper_metrics": [
+        "offered_success_rate",
+        "accepted_success_rate",
+        "success_throughput",
+        "completion_time",
+        "wait_fraction",
+        "drop_fraction",
+        "deadline_expired_fraction",
+        "route_deadline_fail_fraction",
+        "unsafe_accept_ratio",
+        "shield_override_ratio",
+        "runtime_per_task"
+      ],
+      "stage": "C-wait-budget-ablation",
+      "task_configs": [
+        "shieldroute/configs/cpn_task_service_chain_multi_resource.yaml"
+      ],
+      "topologies": [
+        "Abi"
+      ]
+    },
+    {
+      "available": true,
+      "claim_role": "EDF queue wait-budget ablation at max wait cycles = 2.",
+      "command": "python3 shieldroute/canonical_eval.py --suite custom --topos Abi --task-configs shieldroute/configs/cpn_task_service_chain_multi_resource.yaml --train-config shieldroute/configs/cpn_train_queue_aware_admission.yaml --methods sp_node safe_node ksp --num-tasks 20 --seeds 1 --output shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_c_edf_wait2_budget.json --summary-csv shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_c_edf_wait2_budget.csv --train-config-override enable_admission_wait=true --train-config-override enable_queue_aware_admission=true --train-config-override enable_queue_deadline_aging=true --train-config-override queue_admission_max_size=32 --train-config-override queue_admission_policy=edf --train-config-override admission_wait_max_cycles=2",
+      "experiment_id": "c_edf_wait2_budget",
+      "generated_input_dependencies": [],
+      "inputs": [
+        "shieldroute/configs/cpn_train_queue_aware_admission.yaml",
+        "shieldroute/configs/cpn_task_service_chain_multi_resource.yaml"
+      ],
+      "methods": [
+        "sp_node",
+        "safe_node",
+        "ksp"
+      ],
+      "missing_inputs": [],
+      "notes": "This traces the success/wait/deadline-fail frontier before learned admission is claimed.",
+      "outputs": [
+        "shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_c_edf_wait2_budget.json",
+        "shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_c_edf_wait2_budget.csv"
+      ],
+      "paper_metrics": [
+        "offered_success_rate",
+        "accepted_success_rate",
+        "success_throughput",
+        "completion_time",
+        "wait_fraction",
+        "drop_fraction",
+        "deadline_expired_fraction",
+        "route_deadline_fail_fraction",
+        "unsafe_accept_ratio",
+        "shield_override_ratio",
+        "runtime_per_task"
+      ],
+      "stage": "C-wait-budget-ablation",
+      "task_configs": [
+        "shieldroute/configs/cpn_task_service_chain_multi_resource.yaml"
+      ],
+      "topologies": [
+        "Abi"
+      ]
+    },
+    {
+      "available": true,
+      "claim_role": "EDF queue wait-budget ablation at max wait cycles = 3.",
+      "command": "python3 shieldroute/canonical_eval.py --suite custom --topos Abi --task-configs shieldroute/configs/cpn_task_service_chain_multi_resource.yaml --train-config shieldroute/configs/cpn_train_queue_aware_admission.yaml --methods sp_node safe_node ksp --num-tasks 20 --seeds 1 --output shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_c_edf_wait3_budget.json --summary-csv shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_c_edf_wait3_budget.csv --train-config-override enable_admission_wait=true --train-config-override enable_queue_aware_admission=true --train-config-override enable_queue_deadline_aging=true --train-config-override queue_admission_max_size=32 --train-config-override queue_admission_policy=edf --train-config-override admission_wait_max_cycles=3",
+      "experiment_id": "c_edf_wait3_budget",
+      "generated_input_dependencies": [],
+      "inputs": [
+        "shieldroute/configs/cpn_train_queue_aware_admission.yaml",
+        "shieldroute/configs/cpn_task_service_chain_multi_resource.yaml"
+      ],
+      "methods": [
+        "sp_node",
+        "safe_node",
+        "ksp"
+      ],
+      "missing_inputs": [],
+      "notes": "This traces the success/wait/deadline-fail frontier before learned admission is claimed.",
+      "outputs": [
+        "shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_c_edf_wait3_budget.json",
+        "shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_c_edf_wait3_budget.csv"
+      ],
+      "paper_metrics": [
+        "offered_success_rate",
+        "accepted_success_rate",
+        "success_throughput",
+        "completion_time",
+        "wait_fraction",
+        "drop_fraction",
+        "deadline_expired_fraction",
+        "route_deadline_fail_fraction",
+        "unsafe_accept_ratio",
+        "shield_override_ratio",
+        "runtime_per_task"
+      ],
+      "stage": "C-wait-budget-ablation",
+      "task_configs": [
+        "shieldroute/configs/cpn_task_service_chain_multi_resource.yaml"
+      ],
+      "topologies": [
+        "Abi"
+      ]
+    },
+    {
+      "available": true,
+      "claim_role": "EDF queue wait-budget ablation at max wait cycles = 4.",
+      "command": "python3 shieldroute/canonical_eval.py --suite custom --topos Abi --task-configs shieldroute/configs/cpn_task_service_chain_multi_resource.yaml --train-config shieldroute/configs/cpn_train_queue_aware_admission.yaml --methods sp_node safe_node ksp --num-tasks 20 --seeds 1 --output shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_c_edf_wait4_budget.json --summary-csv shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_c_edf_wait4_budget.csv --train-config-override enable_admission_wait=true --train-config-override enable_queue_aware_admission=true --train-config-override enable_queue_deadline_aging=true --train-config-override queue_admission_max_size=32 --train-config-override queue_admission_policy=edf --train-config-override admission_wait_max_cycles=4",
+      "experiment_id": "c_edf_wait4_budget",
+      "generated_input_dependencies": [],
+      "inputs": [
+        "shieldroute/configs/cpn_train_queue_aware_admission.yaml",
+        "shieldroute/configs/cpn_task_service_chain_multi_resource.yaml"
+      ],
+      "methods": [
+        "sp_node",
+        "safe_node",
+        "ksp"
+      ],
+      "missing_inputs": [],
+      "notes": "This traces the success/wait/deadline-fail frontier before learned admission is claimed.",
+      "outputs": [
+        "shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_c_edf_wait4_budget.json",
+        "shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_c_edf_wait4_budget.csv"
+      ],
+      "paper_metrics": [
+        "offered_success_rate",
+        "accepted_success_rate",
+        "success_throughput",
+        "completion_time",
+        "wait_fraction",
+        "drop_fraction",
+        "deadline_expired_fraction",
+        "route_deadline_fail_fraction",
+        "unsafe_accept_ratio",
+        "shield_override_ratio",
+        "runtime_per_task"
+      ],
+      "stage": "C-wait-budget-ablation",
+      "task_configs": [
+        "shieldroute/configs/cpn_task_service_chain_multi_resource.yaml"
+      ],
+      "topologies": [
+        "Abi"
+      ]
+    },
+    {
+      "available": true,
+      "claim_role": "EDF queue wait-budget ablation at max wait cycles = 5.",
+      "command": "python3 shieldroute/canonical_eval.py --suite custom --topos Abi --task-configs shieldroute/configs/cpn_task_service_chain_multi_resource.yaml --train-config shieldroute/configs/cpn_train_queue_aware_admission.yaml --methods sp_node safe_node ksp --num-tasks 20 --seeds 1 --output shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_c_edf_wait5_budget.json --summary-csv shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_c_edf_wait5_budget.csv --train-config-override enable_admission_wait=true --train-config-override enable_queue_aware_admission=true --train-config-override enable_queue_deadline_aging=true --train-config-override queue_admission_max_size=32 --train-config-override queue_admission_policy=edf --train-config-override admission_wait_max_cycles=5",
+      "experiment_id": "c_edf_wait5_budget",
+      "generated_input_dependencies": [],
+      "inputs": [
+        "shieldroute/configs/cpn_train_queue_aware_admission.yaml",
+        "shieldroute/configs/cpn_task_service_chain_multi_resource.yaml"
+      ],
+      "methods": [
+        "sp_node",
+        "safe_node",
+        "ksp"
+      ],
+      "missing_inputs": [],
+      "notes": "This traces the success/wait/deadline-fail frontier before learned admission is claimed.",
+      "outputs": [
+        "shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_c_edf_wait5_budget.json",
+        "shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_c_edf_wait5_budget.csv"
+      ],
+      "paper_metrics": [
+        "offered_success_rate",
+        "accepted_success_rate",
+        "success_throughput",
+        "completion_time",
+        "wait_fraction",
+        "drop_fraction",
+        "deadline_expired_fraction",
+        "route_deadline_fail_fraction",
+        "unsafe_accept_ratio",
+        "shield_override_ratio",
+        "runtime_per_task"
+      ],
+      "stage": "C-wait-budget-ablation",
+      "task_configs": [
+        "shieldroute/configs/cpn_task_service_chain_multi_resource.yaml"
+      ],
+      "topologies": [
+        "Abi"
+      ]
+    },
+    {
+      "available": true,
+      "claim_role": "Small-topology MILP oracle gap for path-level feasibility upper bound.",
+      "command": "python3 shieldroute/canonical_eval.py --suite custom --topos Abi GEA --task-configs shieldroute/configs/cpn_task_service_chain_multi_resource.yaml --train-config shieldroute/configs/cpn_train_queue_aware_admission.yaml --methods milp_oracle ksp balanced horizon --num-tasks 20 --seeds 1 --output shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_d_small_topology_milp_oracle_gap.json --summary-csv shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_d_small_topology_milp_oracle_gap.csv --train-config-override enable_admission_wait=true --train-config-override admission_wait_max_cycles=5 --train-config-override enable_queue_aware_admission=true --train-config-override enable_queue_deadline_aging=true --train-config-override queue_admission_policy=edf --train-config-override queue_admission_max_size=32",
+      "experiment_id": "d_small_topology_milp_oracle_gap",
+      "generated_input_dependencies": [],
+      "inputs": [
+        "shieldroute/configs/cpn_train_queue_aware_admission.yaml",
+        "shieldroute/configs/cpn_task_service_chain_multi_resource.yaml"
+      ],
+      "methods": [
+        "milp_oracle",
+        "ksp",
+        "balanced",
+        "horizon"
+      ],
+      "missing_inputs": [],
+      "notes": "Keep MILP to small topologies because the environment intentionally falls back above its node budget.",
+      "outputs": [
+        "shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_d_small_topology_milp_oracle_gap.json",
+        "shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_d_small_topology_milp_oracle_gap.csv"
+      ],
+      "paper_metrics": [
+        "offered_success_rate",
+        "accepted_success_rate",
+        "success_throughput",
+        "completion_time",
+        "wait_fraction",
+        "drop_fraction",
+        "deadline_expired_fraction",
+        "route_deadline_fail_fraction",
+        "unsafe_accept_ratio",
+        "shield_override_ratio",
+        "runtime_per_task"
+      ],
+      "stage": "D-oracle-gap",
+      "task_configs": [
+        "shieldroute/configs/cpn_task_service_chain_multi_resource.yaml"
+      ],
+      "topologies": [
+        "Abi",
+        "GEA"
+      ]
+    },
+    {
+      "available": true,
+      "claim_role": "Risk shield as routing safety layer without admission waiting.",
+      "command": "python3 shieldroute/tools/policy/risk_shield.py eval --topos Abi --task-config shieldroute/configs/cpn_task_service_chain_multi_resource.yaml --train-config shieldroute/configs/cpn_train_bc_finetune_reward_v2_no_wait.yaml --policy name=dagger30k_pure,path=shieldroute/model/effect_pilot_dagger_weighted_mistake_30k_no_wait/macro_policy.pth,use_gat=true,gat_layers=2 --risk-model shieldroute/model/risk_shield_policy_nearmiss_mixed_policy_context/risk_shield.pt --threshold-json shieldroute/analysis/effect_validation/risk_shield_policy_nearmiss_mixed_evidence_triggered_conformal_thresholds.json --fallback-mode min_risk --skip-risk-audit-labels --num-tasks 20 --seeds 1 --output shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_e_no_wait_risk_shield_service_chain_multi_resource.json --summary-csv shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_e_no_wait_risk_shield_service_chain_multi_resource.csv",
+      "experiment_id": "e_no_wait_risk_shield_service_chain_multi_resource",
+      "generated_input_dependencies": [],
+      "inputs": [
+        "shieldroute/configs/cpn_task_service_chain_multi_resource.yaml",
+        "shieldroute/configs/cpn_train_bc_finetune_reward_v2_no_wait.yaml",
+        "shieldroute/model/effect_pilot_dagger_weighted_mistake_30k_no_wait/macro_policy.pth",
+        "shieldroute/model/risk_shield_policy_nearmiss_mixed_policy_context/risk_shield.pt",
+        "shieldroute/analysis/effect_validation/risk_shield_policy_nearmiss_mixed_evidence_triggered_conformal_thresholds.json"
+      ],
+      "methods": [
+        "dagger30k_pure_risk_shield"
+      ],
+      "missing_inputs": [],
+      "notes": "This should be compared against A, not against queue baselines, because no waiting is enabled.",
+      "outputs": [
+        "shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_e_no_wait_risk_shield_service_chain_multi_resource.json",
+        "shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_e_no_wait_risk_shield_service_chain_multi_resource.csv"
+      ],
+      "paper_metrics": [
+        "offered_success_rate",
+        "accepted_success_rate",
+        "success_throughput",
+        "completion_time",
+        "wait_fraction",
+        "drop_fraction",
+        "deadline_expired_fraction",
+        "route_deadline_fail_fraction",
+        "unsafe_accept_ratio",
+        "shield_override_ratio",
+        "runtime_per_task"
+      ],
+      "stage": "E-routing-shield",
+      "task_configs": [
+        "shieldroute/configs/cpn_task_service_chain_multi_resource.yaml"
+      ],
+      "topologies": [
+        "Abi"
+      ]
+    },
+    {
+      "available": true,
+      "claim_role": "Risk model used as an admission gate before shielded routing.",
+      "command": "python3 shieldroute/tools/policy/risk_shield.py eval --topos Abi --task-config shieldroute/configs/cpn_task_service_chain_multi_resource.yaml --train-config shieldroute/configs/cpn_train_queue_aware_admission.yaml --policy name=dagger30k_pure,path=shieldroute/model/effect_pilot_dagger_weighted_mistake_30k_no_wait/macro_policy.pth,use_gat=true,gat_layers=2 --risk-model shieldroute/model/risk_shield_policy_nearmiss_mixed_policy_context/risk_shield.pt --threshold-json shieldroute/analysis/effect_validation/risk_shield_policy_nearmiss_mixed_evidence_triggered_conformal_thresholds.json --fallback-mode min_risk --skip-risk-audit-labels --num-tasks 20 --seeds 1 --output shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_f_risk_based_admission_shield_service_chain_multi_resource.json --summary-csv shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_f_risk_based_admission_shield_service_chain_multi_resource.csv --hierarchical-admission --admission-wait-cycles 5",
+      "experiment_id": "f_risk_based_admission_shield_service_chain_multi_resource",
+      "generated_input_dependencies": [],
+      "inputs": [
+        "shieldroute/configs/cpn_task_service_chain_multi_resource.yaml",
+        "shieldroute/configs/cpn_train_queue_aware_admission.yaml",
+        "shieldroute/model/effect_pilot_dagger_weighted_mistake_30k_no_wait/macro_policy.pth",
+        "shieldroute/model/risk_shield_policy_nearmiss_mixed_policy_context/risk_shield.pt",
+        "shieldroute/analysis/effect_validation/risk_shield_policy_nearmiss_mixed_evidence_triggered_conformal_thresholds.json"
+      ],
+      "methods": [
+        "dagger30k_pure_risk_shield"
+      ],
+      "missing_inputs": [],
+      "notes": "This is a separate hierarchical mechanism from EDF queue; report it as risk-gated admission.",
+      "outputs": [
+        "shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_f_risk_based_admission_shield_service_chain_multi_resource.json",
+        "shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_f_risk_based_admission_shield_service_chain_multi_resource.csv"
+      ],
+      "paper_metrics": [
+        "offered_success_rate",
+        "accepted_success_rate",
+        "success_throughput",
+        "completion_time",
+        "wait_fraction",
+        "drop_fraction",
+        "deadline_expired_fraction",
+        "route_deadline_fail_fraction",
+        "unsafe_accept_ratio",
+        "shield_override_ratio",
+        "runtime_per_task"
+      ],
+      "stage": "F-risk-based-admission",
+      "task_configs": [
+        "shieldroute/configs/cpn_task_service_chain_multi_resource.yaml"
+      ],
+      "topologies": [
+        "Abi"
+      ]
+    },
+    {
+      "available": true,
+      "claim_role": "Pressure-stratified counterfactual admission data collection and training.",
+      "command": "python3 shieldroute/tools/policy/learned_admission.py collect_cf_pressure --topos Abi --task-config shieldroute/configs/cpn_task_service_chain_multi_resource.yaml --train-config shieldroute/configs/cpn_train_queue_aware_admission.yaml --samples-per-state 4 --target-per-action-bucket 50 --max-total-samples 6000 --num-tasks 20 --seeds 1 --output shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_counterfactual_pressure_dataset.pt",
+      "experiment_id": "g_pressure_counterfactual_admission_collect",
+      "generated_input_dependencies": [],
+      "inputs": [
+        "shieldroute/configs/cpn_task_service_chain_multi_resource.yaml",
+        "shieldroute/configs/cpn_train_queue_aware_admission.yaml"
+      ],
+      "methods": [
+        "collect_cf_pressure"
+      ],
+      "missing_inputs": [],
+      "notes": "Collect pressure-stratified accept/wait/drop values before training the admission head.",
+      "outputs": [
+        "shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_counterfactual_pressure_dataset.pt"
+      ],
+      "paper_metrics": [
+        "offered_success_rate",
+        "accepted_success_rate",
+        "success_throughput",
+        "completion_time",
+        "wait_fraction",
+        "drop_fraction",
+        "deadline_expired_fraction",
+        "route_deadline_fail_fraction",
+        "unsafe_accept_ratio",
+        "shield_override_ratio",
+        "runtime_per_task"
+      ],
+      "stage": "G-learned-admission-training",
+      "task_configs": [
+        "shieldroute/configs/cpn_task_service_chain_multi_resource.yaml"
+      ],
+      "topologies": [
+        "Abi"
+      ]
+    },
+    {
+      "available": true,
+      "claim_role": "Pressure-stratified counterfactual admission data collection and training.",
+      "command": "python3 shieldroute/tools/policy/learned_admission.py train_cf --dataset shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_counterfactual_pressure_dataset.pt --output shieldroute/model/learned_admission/hierarchical_admission_p0_smoke_counterfactual_admission.pt --epochs 12 --ce-coef 0.25",
+      "experiment_id": "g_pressure_counterfactual_admission_train",
+      "generated_input_dependencies": [
+        "shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_counterfactual_pressure_dataset.pt"
+      ],
+      "inputs": [
+        "shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_counterfactual_pressure_dataset.pt"
+      ],
+      "methods": [
+        "train_cf"
+      ],
+      "missing_inputs": [],
+      "notes": "Train the counterfactual admission value head from the pressure-stratified dataset.",
+      "outputs": [
+        "shieldroute/model/learned_admission/hierarchical_admission_p0_smoke_counterfactual_admission.pt"
+      ],
+      "paper_metrics": [
+        "offered_success_rate",
+        "accepted_success_rate",
+        "success_throughput",
+        "completion_time",
+        "wait_fraction",
+        "drop_fraction",
+        "deadline_expired_fraction",
+        "route_deadline_fail_fraction",
+        "unsafe_accept_ratio",
+        "shield_override_ratio",
+        "runtime_per_task"
+      ],
+      "stage": "G-learned-admission-training",
+      "task_configs": [
+        "shieldroute/configs/cpn_task_service_chain_multi_resource.yaml"
+      ],
+      "topologies": [
+        "Abi"
+      ]
+    },
+    {
+      "available": true,
+      "claim_role": "Current two-stage learned admission checkpoint under offered-load accounting diagnostics.",
+      "command": "python3 shieldroute/tools/policy/learned_admission.py eval2 --topos Abi --task-config shieldroute/configs/cpn_task_service_chain_multi_resource.yaml --train-config shieldroute/configs/cpn_train_queue_aware_admission.yaml --model shieldroute/model/learned_admission_advanced_120x2/two_stage_admission.pt --rollout-method ksp --num-tasks 20 --seeds 1 --output shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_h_two_stage_learned_admission_eval.json --summary-csv shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_h_two_stage_learned_admission_eval.csv --gate-threshold 0.65 --wait-threshold 0.95",
+      "experiment_id": "h_two_stage_learned_admission_eval",
+      "generated_input_dependencies": [],
+      "inputs": [
+        "shieldroute/configs/cpn_task_service_chain_multi_resource.yaml",
+        "shieldroute/configs/cpn_train_queue_aware_admission.yaml",
+        "shieldroute/model/learned_admission_advanced_120x2/two_stage_admission.pt"
+      ],
+      "methods": [
+        "eval2"
+      ],
+      "missing_inputs": [],
+      "notes": "Diagnostic baseline; current evidence suggests over-dropping, so do not claim positive novelty without beating rule queues.",
+      "outputs": [
+        "shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_h_two_stage_learned_admission_eval.json",
+        "shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_h_two_stage_learned_admission_eval.csv"
+      ],
+      "paper_metrics": [
+        "offered_success_rate",
+        "accepted_success_rate",
+        "success_throughput",
+        "completion_time",
+        "wait_fraction",
+        "drop_fraction",
+        "deadline_expired_fraction",
+        "route_deadline_fail_fraction",
+        "unsafe_accept_ratio",
+        "shield_override_ratio",
+        "runtime_per_task"
+      ],
+      "stage": "H-learned-admission-eval",
+      "task_configs": [
+        "shieldroute/configs/cpn_task_service_chain_multi_resource.yaml"
+      ],
+      "topologies": [
+        "Abi"
+      ]
+    },
+    {
+      "available": true,
+      "claim_role": "Counterfactual learned admission with arrival accounting and explicit drop/wait budgets.",
+      "command": "python3 shieldroute/tools/policy/learned_admission.py eval_cf --topos Abi --task-config shieldroute/configs/cpn_task_service_chain_multi_resource.yaml --train-config shieldroute/configs/cpn_train_queue_aware_admission.yaml --model shieldroute/model/learned_admission_advanced_120x2/counterfactual_admission_pressure_smoke.pt --rollout-method ksp --num-tasks 20 --seeds 1 --output shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_i_counterfactual_learned_admission_eval.json --summary-csv shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_i_counterfactual_learned_admission_eval.csv --arrival-accounting --max-drop-fraction 0.5 --max-wait-action-ratio 0.2 --sla-drop-weight 0.25 --sla-wait-weight 0.25 --sla-deadline-weight 1.0 --sla-unsafe-weight 1.0",
+      "experiment_id": "i_counterfactual_learned_admission_eval",
+      "generated_input_dependencies": [],
+      "inputs": [
+        "shieldroute/configs/cpn_task_service_chain_multi_resource.yaml",
+        "shieldroute/configs/cpn_train_queue_aware_admission.yaml",
+        "shieldroute/model/learned_admission_advanced_120x2/counterfactual_admission_pressure_smoke.pt"
+      ],
+      "methods": [
+        "eval_cf"
+      ],
+      "missing_inputs": [],
+      "notes": "Primary learned-admission candidate only if it dominates EDF queue on offered success/SLA score.",
+      "outputs": [
+        "shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_i_counterfactual_learned_admission_eval.json",
+        "shieldroute/analysis/effect_validation/hierarchical_admission_p0_smoke_i_counterfactual_learned_admission_eval.csv"
+      ],
+      "paper_metrics": [
+        "offered_success_rate",
+        "accepted_success_rate",
+        "success_throughput",
+        "completion_time",
+        "wait_fraction",
+        "drop_fraction",
+        "deadline_expired_fraction",
+        "route_deadline_fail_fraction",
+        "unsafe_accept_ratio",
+        "shield_override_ratio",
+        "runtime_per_task"
+      ],
+      "stage": "I-learned-admission-eval",
+      "task_configs": [
+        "shieldroute/configs/cpn_task_service_chain_multi_resource.yaml"
+      ],
+      "topologies": [
+        "Abi"
+      ]
+    }
+  ],
+  "generated_at_utc": "2026-06-03T22:20:11+00:00",
+  "num_tasks": 20,
+  "outputs": {
+    "commands": "shieldroute/experiments/hierarchical_admission_p0_smoke_commands.sh",
+    "doc": "shieldroute/docs/maintenance/HIERARCHICAL_ADMISSION_P0_SMOKE_PROTOCOL.md",
+    "manifest": "shieldroute/experiments/hierarchical_admission_p0_smoke_manifest.json",
+    "matrix": "shieldroute/experiments/hierarchical_admission_p0_smoke_matrix.csv",
+    "summary": "shieldroute/analysis/maintenance/hierarchical_admission_p0_smoke_protocol_summary.json",
+    "table_template": "shieldroute/experiments/hierarchical_admission_p0_smoke_paper_table_template.csv"
+  },
+  "paper_metrics": [
+    "offered_success_rate",
+    "accepted_success_rate",
+    "success_throughput",
+    "completion_time",
+    "wait_fraction",
+    "drop_fraction",
+    "deadline_expired_fraction",
+    "route_deadline_fail_fraction",
+    "unsafe_accept_ratio",
+    "shield_override_ratio",
+    "runtime_per_task"
+  ],
+  "preset": "smoke",
+  "seeds": [
+    1
+  ],
+  "task_configs": [
+    "shieldroute/configs/cpn_task_service_chain_multi_resource.yaml"
+  ],
+  "topologies": [
+    "Abi"
+  ]
+}

@@ -1,0 +1,64 @@
+trace_workload:
+  enabled: true
+  path: shieldroute/data/synthetic/sp_multires_hotspot_trace.csv
+  repeat: true
+  use_arrival_time: true
+  start_offset_by_seed: false
+  time_scale: 1.0
+
+task_types:
+  CIT:
+    prob: 1.0
+    localreward_weights: [1.8, 0.2]
+    globalreward_weights: [2.5, 0.5]
+    compute_workload: [1600.0, 1600.0]
+    data_size: [5.0, 5.0]
+    bandwidth_demand: [10.0, 10.0]
+    deadline: [18.0, 18.0]
+    min_compute: [20.0, 20.0]
+    memory_demand: [20.0, 20.0]
+    gpu_demand: [0.5, 0.5]
+    service_chain_length: [2, 2]
+    chain_compute_multiplier: [1.0, 1.0]
+    chain_data_multiplier: [1.0, 1.0]
+    success_deadline_ratio_threshold: 0.90
+    success_deadline_ratio_penalty: 0.50
+    tx_deadline_ratio_threshold: 0.20
+    tx_deadline_ratio_penalty: 0.30
+    delay_scales:
+      tx: 1.0
+      compute: 1.0
+  CMT:
+    prob: 0.0
+    localreward_weights: [0.2, 1.8]
+    globalreward_weights: [0.5, 2.5]
+    compute_workload: [1600.0, 1600.0]
+    data_size: [5.0, 5.0]
+    bandwidth_demand: [10.0, 10.0]
+    deadline: [18.0, 18.0]
+    min_compute: [20.0, 20.0]
+    memory_demand: [20.0, 20.0]
+    gpu_demand: [0.5, 0.5]
+    service_chain_length: [2, 2]
+    chain_compute_multiplier: [1.0, 1.0]
+    chain_data_multiplier: [1.0, 1.0]
+    delay_scales:
+      tx: 1.0
+      compute: 1.0
+  HT:
+    prob: 0.0
+    localreward_weights: [1.0, 1.0]
+    globalreward_weights: [1.5, 1.5]
+    compute_workload: [1600.0, 1600.0]
+    data_size: [5.0, 5.0]
+    bandwidth_demand: [10.0, 10.0]
+    deadline: [18.0, 18.0]
+    min_compute: [20.0, 20.0]
+    memory_demand: [20.0, 20.0]
+    gpu_demand: [0.5, 0.5]
+    service_chain_length: [2, 2]
+    chain_compute_multiplier: [1.0, 1.0]
+    chain_data_multiplier: [1.0, 1.0]
+    delay_scales:
+      tx: 1.0
+      compute: 1.0

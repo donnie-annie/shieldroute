@@ -1,0 +1,21 @@
+{
+  "traffic_source": "abilene",
+  "traffic_csv": "shieldroute/data/trace_driven/raw/abilene/sndlib_abilene_native.tgz",
+  "traffic_format": "sndlib_native_tgz",
+  "workload_source": "alibaba_batch_task_v2018",
+  "workload_csv": "shieldroute/data/trace_driven/raw/alibaba/batch_task.tar.gz",
+  "max_workload_records": 20000,
+  "node_count": 11,
+  "num_tasks": 10000,
+  "traffic_rows": 26368,
+  "workload_rows": 20000,
+  "output_rows": 10000,
+  "mapping": {
+    "traffic_to_bandwidth_demand": "traffic bandwidth/rate/demand column * bandwidth_scale",
+    "traffic_to_data_size": "traffic data/volume/bytes column * data_scale; fallback to bandwidth",
+    "workload_to_compute_workload": "cpu signal * duration * compute_scale",
+    "workload_to_min_compute": "min_compute/cpu request signal * min_compute_scale",
+    "deadline": "duration * deadline_sla_factor * (1 + 0.25 * normalized_network_pressure)",
+    "arrival_time": "max traffic timestamp, workload arrival timestamp; then monotonicized"
+  }
+}

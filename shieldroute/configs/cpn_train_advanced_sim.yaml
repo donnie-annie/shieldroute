@@ -1,0 +1,96 @@
+lr: 1.5e-5
+gamma: 0.99
+gae_lambda: 0.95
+clip_param: 0.1
+ppo_epoch: 3
+num_mini_batch: 4
+ppo_max_graph_nodes_per_minibatch: 12000
+value_loss_coef: 0.5
+entropy_coef: 0.006
+teacher_regularization_mode: safe_node
+teacher_loss_coef: 0.04
+teacher_loss_mask_mode: all
+max_grad_norm: 0.5
+buffer_size: 1024
+update_after_n_tasks: 128
+max_hops: 20
+
+use_gat: true
+gat_layers: 2
+candidate_feature_mode: extended
+
+link_delay_scale: 0.05
+bandwidth_delay_scale: 1.0
+computation_delay_scale: 1.0
+task_duration_scale: 4.0
+use_gae: true
+task_feature_use_visited_mask: false
+num_env_steps: 200000
+ckpt_steps: 5000
+save_ckpt_subdirs: true
+use_linear_lr_decay: false
+min_lr_ratio: 0.5
+entropy_coef_final: 0.004
+entropy_anneal_steps: 200000
+reward_clip: 50.0
+
+reward_mode: global_local
+reward_local_weight: 1.2
+reward_global_weight: 2.5
+
+terminal_failure_penalty_default: 10.0
+terminal_failure_penalty_no_legal_action: 11.0
+terminal_failure_penalty_deadline_violation: 12.0
+terminal_failure_penalty_max_hops_exceeded: 14.0
+terminal_failure_penalty_reserve_failed: 11.5
+terminal_completion_ratio_weight: 1.0
+terminal_mlu_penalty_weight: 1.3
+terminal_admission_wait_penalty_weight: 0.0
+terminal_admission_wait_penalty_cap: 0.0
+
+enable_task_weighted_local_reward: true
+enable_local_progress_reward: true
+enable_local_compute_headroom_reward: true
+local_step_penalty: 0.06
+local_progress_weight: 0.18
+local_compute_headroom_weight: 0.08
+
+enable_admission_control: true
+enable_policy_actionable_admission: true
+admission_max_retries: 100
+enable_admission_wait: true
+admission_wait_max_cycles: 5
+
+enable_dynamic_max_hops: true
+enable_throat_protection: true
+throat_reserve_ratio: 0.3
+throat_degree_threshold: 2
+local_throat_penalty_weight: 0.7
+enable_policy_risk_fallback: false
+enable_mask_prev_fallback: false
+policy_risk_fallback_start_prob: 0.0
+policy_risk_fallback_final_prob: 0.0
+policy_risk_fallback_anneal_steps: 0
+enable_bandwidth_aware_routing: true
+enable_visited_aware_routing: true
+enable_adaptive_compute_allocation: true
+adaptive_compute_deadline_margin: 0.03
+adaptive_compute_max_factor: 4.0
+enable_policy_deadline_budget: true
+deadline_budget_margin: 0.0
+risk_fallback_hop_margin: 1
+
+ksp_num_paths: 8
+milp_oracle_max_nodes: 80
+milp_oracle_time_limit: 0.05
+
+enable_service_chain: true
+enable_multi_resource: true
+memory_per_compute: 4.0
+gpu_per_compute: 0.05
+cloud_gpu_factor: 4.0
+edge_gpu_factor: 1.0
+
+enable_dynamic_perturbations: true
+dynamic_link_failure_prob: 0.01
+dynamic_node_failure_prob: 0.01

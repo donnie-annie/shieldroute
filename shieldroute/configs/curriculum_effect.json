@@ -1,0 +1,36 @@
+{
+  "stages": [
+    {
+      "name": "small_foundation",
+      "topos": ["Abi", "GEA"],
+      "task_config": "shieldroute/configs/cpn_task_standard.yaml",
+      "train_config": "shieldroute/configs/cpn_train_improved.yaml",
+      "num_env_steps": 50000,
+      "seeds": [1]
+    },
+    {
+      "name": "mid_generalization",
+      "topos": ["DialtelecomCz", "Waxman_MEC_150"],
+      "task_config": "shieldroute/configs/cpn_task_standard.yaml",
+      "train_config": "shieldroute/configs/cpn_train_improved.yaml",
+      "num_env_steps": 80000,
+      "seeds": [2]
+    },
+    {
+      "name": "large_sparse",
+      "topos": ["Waxman_MEC_300", "Labyrinth_MEC_200"],
+      "task_config": "shieldroute/configs/cpn_task_standard.yaml",
+      "train_config": "shieldroute/configs/cpn_train_bc_finetune.yaml",
+      "num_env_steps": 100000,
+      "seeds": [3]
+    },
+    {
+      "name": "stress_polish",
+      "topos": ["Waxman_MEC_300", "Labyrinth_MEC_200"],
+      "task_config": "shieldroute/configs/cpn_task_stress.yaml",
+      "train_config": "shieldroute/configs/cpn_train_bc_finetune.yaml",
+      "num_env_steps": 50000,
+      "seeds": [4]
+    }
+  ]
+}

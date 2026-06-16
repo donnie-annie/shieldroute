@@ -1,0 +1,58 @@
+lr: 5e-5
+gamma: 0.99
+gae_lambda: 0.95
+clip_param: 0.2
+ppo_epoch: 4
+num_mini_batch: 4
+value_loss_coef: 0.5
+entropy_coef: 0.03
+max_grad_norm: 0.5
+buffer_size: 1024
+update_after_n_tasks: 128
+max_hops: 20
+use_gat: true
+gat_layers: 2
+candidate_feature_mode: basic
+link_delay_scale: 0.05
+bandwidth_delay_scale: 1.0
+computation_delay_scale: 1.0
+task_duration_scale: 4.0
+use_gae: true
+task_feature_use_visited_mask: false
+num_env_steps: 200000
+ckpt_steps: 5000
+save_ckpt_subdirs: true
+use_linear_lr_decay: true
+min_lr_ratio: 0.15
+entropy_coef_final: 0.005
+entropy_anneal_steps: 200000
+reward_clip: 50.0
+# reward composition terminology:
+# - local reward: step-wise routing/compute guidance
+# - global reward: episode-end completion quality
+reward_mode: global_local
+reward_local_weight: 1.0
+reward_global_weight: 3.0
+terminal_failure_penalty_default: 10.0
+terminal_mlu_penalty_weight: 0.0
+terminal_completion_ratio_weight: 0.0
+
+# v10+ Advanced Mechanisms
+enable_admission_control: true
+enable_policy_actionable_admission: true
+admission_max_retries: 100
+enable_admission_wait: true
+admission_wait_max_cycles: 5
+enable_mask_prev_fallback: false
+enable_dynamic_max_hops: true
+enable_throat_protection: true
+enable_bandwidth_aware_routing: true
+enable_visited_aware_routing: true
+enable_adaptive_compute_allocation: true
+adaptive_compute_deadline_margin: 0.03
+adaptive_compute_max_factor: 4.0
+ksp_num_paths: 5
+ksp_candidate_target_limit: 32
+throat_reserve_ratio: 0.3
+throat_degree_threshold: 2
+local_throat_penalty_weight: 1.2
